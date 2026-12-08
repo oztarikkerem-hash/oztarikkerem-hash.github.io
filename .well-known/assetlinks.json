@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.celikhat.deathsway",
+      "sha256_cert_fingerprints": [
+        "82:63:52:3A:A5:A0:A9:DF:63:41:B8:DA:01:3B:F9:60:43:B1:08:39:2A:48:A3:FA:9F:72:D8:DB:F5:B3:FD:4E"
+      ]
+    }
+  }
+]
