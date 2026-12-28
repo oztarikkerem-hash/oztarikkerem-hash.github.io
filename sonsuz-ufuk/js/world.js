@@ -68,7 +68,7 @@
   };
   W.siteAt = (x, z) => W.site(Math.floor(x / VS), Math.floor(z / VS)); W.VS = VS;
   W.local = (s, x, z) => { const dx = x - s.x, dz = z - s.z; return [dx * s.c - dz * s.s, dx * s.s + dz * s.c]; };
-  W.pad = function (s, x, z) { const dx = x - s.x, dz = z - s.z, u = Math.abs(dx * s.c - dz * s.s - 177) - 275, v = Math.abs(dx * s.s + dz * s.c) - 625, a = u > 0 ? u : 0, b = v > 0 ? v : 0; return a + b > 1200 ? 0 : 1 - ss(0, 420, Math.sqrt(a * a + b * b)); };
+  W.pad = function (s, x, z) { const dx = x - s.x, dz = z - s.z, u = Math.abs(dx * s.c - dz * s.s - 97) - 355, v = Math.abs(dx * s.s + dz * s.c) - 625, a = u > 0 ? u : 0, b = v > 0 ? v : 0; return a + b > 1200 ? 0 : 1 - ss(0, 420, Math.sqrt(a * a + b * b)); };
   W.sample = function (x, z, step, full) { const s = W.siteAt(x, z), o = W.raw(x, z, step, full); o.pad = 0; if (s) { const w = W.pad(s, x, z); if (w > 0) { o.h += (s.h - o.h) * w; o.pad = w; if (full) { o.forest *= 1 - ss(0, .5, w); o.farm *= 1 - ss(.3, .9, w); o.flow *= 1 - w; } } } return o; };
   W.height = (x, z) => W.sample(x, z, 4, false).h;
   W.forestMask = function (o, x, z, slope) {

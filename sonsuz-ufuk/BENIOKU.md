@@ -7,3 +7,9 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 - `js/world.js`: haritalari birlestiren sonsuz dunya. `js/gfx.js`: isik, deniz, bulut, arazi. `js/main.js`: ucus, silah, yapay zeka. `js/planes.js`: ucak degerleri.
 - `js/net.js`: cok oyunculu (WebRTC, PeerJS). `js/places.js`: havalimanlari ve gemiler. `assets/havalimani.glb`, `ucak_gemisi.glb`, `muhrip.glb`, `yuk_gemisi.glb` Blender'dan cikti.
 - P-51 icin takim animasyonu: `Gear_Retract` adli eylem ve `gear_wheel_L` kemigi olmali.
+
+## Fizik, garaj ve egitim
+- `js/phys.js`: Rapier 3B (vendor/rapier.mjs, Apache-2.0). Kanat/kuyruk dilimli aerodinamik, yayli inis takimi, su, carpisma, yapisal kirilma.
+- `js/fracWorker.js`: vurulan ucagi o anda parcalara keser. `assets/guts_*.glb`: yirtik yerlerden gorunen ic iskelet.
+- `js/ui.js`: ayarlar, tus atama, garaj. `js/planes.js` icinde MODS: garaj secenekleri.
+- `js/camp.js`: egitim dersleri. Sarjor boyu ve doldurma suresi: `planes.js` icinde `tuned` (ammo, rl).
