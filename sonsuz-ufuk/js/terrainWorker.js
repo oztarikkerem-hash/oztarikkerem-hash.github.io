@@ -12,11 +12,11 @@ function chunk(j) {
   for (let z = 0; z < B; z++) for (let x = 0; x < B; x++) { const i = z * B + x, X = j.x + (x - 1) * st, Z = j.z + (z - 1) * st, inn = x > 0 && z > 0 && x < B - 1 && z < B - 1, o = W.sample(X, Z, st, inn); H[i] = o.h; if (inn) { A[0][i] = o.flow; A[1][i] = o.arid; A[2][i] = o.snow; A[3][i] = o.forest; A[4][i] = o.farm; } }
   const V = (n + 1) * (n + 1), S = 4 * n, P = new Float32Array((V + S) * 3), NN = new Int8Array((V + S) * 4), A1 = new Uint8Array((V + S) * 4), A2 = new Uint8Array((V + S) * 4), hs = Math.max(4, n >> 1), sh = new Float32Array((hs + 1) * (hs + 1)); let lo = 1e9, hi = -1e9;
   for (let z = 0; z <= hs; z++) for (let x = 0; x <= hs; x++) { const gx = Math.round(x * n / hs), gz = Math.round(z * n / hs); sh[z * (hs + 1) + x] = shadowAt(j.x + gx * st, Math.max(0, H[(gz + 1) * B + gx + 1]), j.z + gz * st); }
-  const tmp = { h: 0, forest: 0, snow: 0, arid: 0 };
+  const tmp = { h: 0, forest: 0, snow: 0, arid: 0, pad: 0 };
   for (let z = 0; z <= n; z++) for (let x = 0; x <= n; x++) {
     const v = z * (n + 1) + x, i = (z + 1) * B + x + 1, h = H[i]; if (h < lo) lo = h; if (h > hi) hi = h; P[v * 3] = x * st; P[v * 3 + 1] = h; P[v * 3 + 2] = z * st;
     const gx = (H[i + 1] - H[i - 1]) / (2 * st), gz = (H[i + B] - H[i - B]) / (2 * st), l = 127 / Math.sqrt(1 + gx * gx + gz * gz); NN[v * 4] = -gx * l; NN[v * 4 + 1] = l; NN[v * 4 + 2] = -gz * l;
-    tmp.h = h; tmp.forest = A[3][i]; tmp.snow = A[2][i]; tmp.arid = A[1][i]; const slope = Math.hypot(gx, gz);
+    tmp.h = h; tmp.forest = A[3][i]; tmp.snow = A[2][i]; tmp.arid = A[1][i]; { const q = W.siteAt(j.x + x * st, j.z + z * st); tmp.pad = q ? W.pad(q, j.x + x * st, j.z + z * st) : 0; } const slope = Math.hypot(gx, gz);
     A1[v * 4] = A[0][i] * 255; A1[v * 4 + 1] = A[1][i] * 255; A1[v * 4 + 2] = A[2][i] / 4000 * 255; A1[v * 4 + 3] = W.forestMask(tmp, j.x + x * st, j.z + z * st, slope) * 255;
     const q = x * hs / n, w = z * hs / n, X = Math.min(hs - 1, q | 0), Z = Math.min(hs - 1, w | 0), a = q - X, b = w - Z, o = Z * (hs + 1) + X; const s = (sh[o] * (1 - a) + sh[o + 1] * a) * (1 - b) + (sh[o + hs + 1] * (1 - a) + sh[o + hs + 2] * a) * b;
     const x0 = Math.max(0, x - 3), x1 = Math.min(n + 2, x + 5), z0 = Math.max(0, z - 3), z1 = Math.min(n + 2, z + 5), av = (H[(z + 1) * B + x0] + H[(z + 1) * B + x1] + H[z0 * B + x + 1] + H[z1 * B + x + 1]) / 4;
@@ -30,7 +30,7 @@ function trees(j) { // ağaçlar ve köyler
   const T = [[], [], [], []], st = 17, n = Math.floor(j.size / st);
   for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) {
     const gx = Math.round(j.x / st) + a, gz = Math.round(j.z / st) + b, X = (gx + W.rnd(gx, gz, 70)) * st, Z = (gz + W.rnd(gx, gz, 71)) * st, o = W.sample(X, Z, 8, true), h = o.h; if (h < 2.5 || h > o.snow) continue;
-    const r = W.rnd(gx, gz, 72), hx = W.sample(X + 6, Z, 8, false).h; const sl = Math.abs(hx - h) / 6; o.h = h; const f = W.forestMask(o, X, Z, sl), sc = .8 + .7 * W.rnd(gx, gz, 73);
+    const r = W.rnd(gx, gz, 72), hx = W.sample(X + 6, Z, 8, false).h; const sl = Math.abs(hx - h) / 6; o.h = h; if (o.pad > .6) continue; const f = W.forestMask(o, X, Z, sl), sc = .8 + .7 * W.rnd(gx, gz, 73);
     if (h < 16 && sl < .3 && (o.m === 0 || o.m === 1)) { if (r < .22) T[2].push(X - j.x, h, Z - j.z, sc * .95); }
     else if (f > .12 && r < f * .98) T[h > o.snow - 750 || o.m === 2 || o.m === 5 ? 1 : 0].push(X - j.x, h - .3, Z - j.z, sc * 1.25);
     else if (r < .012 && sl < .5 && o.arid < .5) T[0].push(X - j.x, h - .3, Z - j.z, sc);
