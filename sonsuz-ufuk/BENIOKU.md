@@ -16,5 +16,5 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 
 ## Kesif, yapilar ve insanlar
 - `js/world.js` icinde `poi`: 6,5 km'lik her hucrede en cok bir yer. `shape` araziyi yapiya gore duzler. `js/kesif.js`: yerlerin cizimi, defter, yanardag, balonlar.
-- `assets/yerler.glb` + `yerler.json` (carpisma kutulari ve insan konumlari), `assets/doga.glb` (agac, cali, cim, kaya), `assets/insanlar.glb` + `js/insan.js` (yuruyen insanlar). Modeller meshopt ile sikistirildi (vendor/meshopt_decoder.module.js).
+- `assets/yerler1.glb`, `yerler2.glb` + `yerler.json` (carpisma kutulari ve insan konumlari), `assets/doga.glb` (agac, cali, cim, kaya), `assets/insanlar.glb` + `js/insan.js` (yuruyen insanlar). Modeller meshopt ile sikistirildi (vendor/meshopt_decoder.module.js).
 - F-86 Sabre: `planes.js` icinde `SPEC.f86`. Pervanelilerin azami hizi `xd` degeriyle kisilir.
