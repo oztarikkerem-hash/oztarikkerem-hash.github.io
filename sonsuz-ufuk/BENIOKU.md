@@ -13,3 +13,8 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 - `js/fracWorker.js`: vurulan ucagi o anda parcalara keser. `assets/guts_*.glb`: yirtik yerlerden gorunen ic iskelet.
 - `js/ui.js`: ayarlar, tus atama, garaj. `js/planes.js` icinde MODS: garaj secenekleri.
 - `js/camp.js`: egitim dersleri. Sarjor boyu ve doldurma suresi: `planes.js` icinde `tuned` (ammo, rl).
+
+## Kesif, yapilar ve insanlar
+- `js/world.js` icinde `poi`: 6,5 km'lik her hucrede en cok bir yer. `shape` araziyi yapiya gore duzler. `js/kesif.js`: yerlerin cizimi, defter, yanardag, balonlar.
+- `assets/yerler.glb` + `yerler.json` (carpisma kutulari ve insan konumlari), `assets/doga.glb` (agac, cali, cim, kaya), `assets/insanlar.glb` + `js/insan.js` (yuruyen insanlar). Modeller meshopt ile sikistirildi (vendor/meshopt_decoder.module.js).
+- F-86 Sabre: `planes.js` icinde `SPEC.f86`. Pervanelilerin azami hizi `xd` degeriyle kisilir.

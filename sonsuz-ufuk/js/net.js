@@ -1,6 +1,6 @@
 // Çok oyunculu: tarayıcıdan tarayıcıya (WebRTC). Odayı kuran sunucu görevi görür.
 // Herkes kendi uçağını yönetir; isabeti ateş eden hesaplar, hasarı hedefin sahibi uygular.
-const PFX = 'sonsuzufuk-v3-', SLOTS = 12, VER = 3, ABC = 'ABCDEFGHJKMNPRSTUVYZ23456789', num = (v, d = 0) => Number.isFinite(v) ? v : d;
+const PFX = 'sonsuzufuk-v4-', SLOTS = 12, VER = 4, ABC = 'ABCDEFGHJKMNPRSTUVYZ23456789', num = (v, d = 0) => Number.isFinite(v) ? v : d;
 const L3 = a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite) ? a : null;
 export const CAP = 8, KINDS = { ffa: 'Herkes tek', team: 'Takımlı', coop: 'Birlikte savunma' };
 export const clean = s => String(s ?? '').replace(/[^\p{L}\p{N} _.\-]/gu, '').trim().slice(0, 14) || 'Pilot';
@@ -17,7 +17,7 @@ export class Net {
   }
   accept(c) { const kick = setTimeout(() => { if (!c.pid) c.close(); }, 15000);
     c.on('data', m => { if (!m || typeof m !== 'object') return; if (m.t === 'q') { c.send({ t: 'qi', n: this.pl.size, cap: CAP, kind: this.kind, v: VER }); return; }
-      if (m.t === 'hi' && !c.pid) { if (m.v !== VER) { c.send({ t: 'no', r: 'ver' }); return; } if (this.pl.size >= CAP) { c.send({ t: 'no', r: 'full' }); return; } let id = 1; while (this.pl.has(id)) id++; clearTimeout(kick); c.pid = id; c.seen = performance.now(); const a = [...this.pl.values()], t0 = a.filter(q => q.team === 0).length, team = this.kind === 'ffa' ? 10 + id : this.kind === 'team' && t0 > a.length - t0 ? 1 : 0; this.pl.set(id, { id, name: clean(m.name), plane: ['p51', 'zero', 'f4u'].includes(m.plane) ? m.plane : 'p51', team, k: 0, d: 0 }); this.cs.set(id, c); c.send({ t: 'wel', id, team, kind: this.kind, time: this.time, code: this.code }); this.roster(); this.h.joined(this.pl.get(id)); return; }
+      if (m.t === 'hi' && !c.pid) { if (m.v !== VER) { c.send({ t: 'no', r: 'ver' }); return; } if (this.pl.size >= CAP) { c.send({ t: 'no', r: 'full' }); return; } let id = 1; while (this.pl.has(id)) id++; clearTimeout(kick); c.pid = id; c.seen = performance.now(); const a = [...this.pl.values()], t0 = a.filter(q => q.team === 0).length, team = this.kind === 'ffa' ? 10 + id : this.kind === 'team' && t0 > a.length - t0 ? 1 : 0; this.pl.set(id, { id, name: clean(m.name), plane: ['p51', 'zero', 'f4u', 'f86'].includes(m.plane) ? m.plane : 'p51', team, k: 0, d: 0 }); this.cs.set(id, c); c.send({ t: 'wel', id, team, kind: this.kind, time: this.time, code: this.code }); this.roster(); this.h.joined(this.pl.get(id)); return; }
       if (!c.pid) return; c.seen = performance.now(); if (m.t === 's' && Array.isArray(m.e)) { for (const e of m.e.slice(0, 2)) if (Array.isArray(e) && e[0] === c.pid * 1000) this.h.state(e, c.pid); } else if (m.t === 'hit') this.route(m, c.pid); else if (m.t === 'dead' && m.id === c.pid * 1000) { this.dead(m); } else if (m.t === 'o' && L3(m.p) && L3(m.v)) { const q = { t: 'o', k: m.k, p: L3(m.p), v: L3(m.v), by: c.pid * 1000 }; this.cast(q, c.pid); this.h.ord(q); } else if (m.t === 'bye') this.drop(c.pid); });
     c.on('close', () => { if (c.pid) this.drop(c.pid); }); c.on('error', () => { if (c.pid) this.drop(c.pid); }); }
   drop(id) { const c = this.cs.get(id), p = this.pl.get(id); if (!p) return; this.cs.delete(id); this.pl.delete(id); try { c.close(); } catch { } this.h.left(p); this.roster(); }
