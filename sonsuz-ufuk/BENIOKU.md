@@ -18,6 +18,7 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 - `js/world.js` icinde `poi`: 6,5 km'lik her hucrede en cok bir yer. `shape` araziyi yapiya gore duzler. `js/kesif.js`: yerlerin cizimi, defter, yanardag, balonlar.
 - `assets/yerler1.glb`, `yerler2.glb` + `yerler.json` (carpisma kutulari ve insan konumlari), `assets/doga.glb` (agac, cali, cim, kaya), `assets/insanlar.glb` + `js/insan.js` (yuruyen insanlar). Modeller meshopt ile sikistirildi (vendor/meshopt_decoder.module.js).
 - F-86 Sabre: `planes.js` icinde `SPEC.f86`. Pervanelilerin azami hizi `xd` degeriyle kisilir.
+- F-4E Phantom: `planes.js` icinde `SPEC.f4e`. Iki motor `nx`, govde carpisma sekli `jc`, parcalanma noktalari `jl`, kamera uzakligi `cam`.
 
 ## Rota ve fotograf
 - `js/rota.js`: serbest ucusta iki havalimani (kalkis ve varis) ve bitis kosulu. `js/foto.js`: fotograf makinesi (O), yildizlar, albumun kaydi (localStorage `su5`).
