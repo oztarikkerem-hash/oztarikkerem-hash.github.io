@@ -27,3 +27,8 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 ## Arazi grafikleri (Blender)
 - `assets/zemin_a0-3.webp` (renk) ve `zemin_n0-3.webp` (R yukseklik, G/B kabartma): Blender'da modellenip ustten cekilmis 16 katman. Sira: cimen, orman, kaya, kum / kar, toprak, ucurum, funda / ekin, surulmus, bostan, bazalt / orman alti, moloz, dag yuzu, otlak. `js/gfx.js` icindeki `terrainMaterial` bunlari yerlestirir.
 - `assets/doga.glb`: agaclar (`O` = orta, `U` = uzak surum), calilar, cicekler, kayalar ve `Falez1-3` ucurum kutleleri.
+
+## Ek itki, kanat kopmasi, dengeleyici
+- Gaz 0-1.1: 1'in ustu ek itki (`SPEC.ab` carpani, yoksa 1.1). F-4'te art yakici.
+- `Plane.tear(yan)`: kanat ucu `phys.CUT` oraninda kopar; `planes.js` icinde `tearWing` modeli keser, `mendWing` onarir. Tek kanatla otomatik denge kapali, oyuncu A/D ile tutar.
+- `Plane.steer`: ogretmen pilot. `lags()` ucagin gecikmesi; kazanclar bu gecikmeye gore ayarlanir, yoksa ucak sendeler.

@@ -1,6 +1,6 @@
 // Çok oyunculu: tarayıcıdan tarayıcıya (WebRTC). Odayı kuran sunucu görevi görür.
 // Herkes kendi uçağını yönetir; isabeti ateş eden hesaplar, hasarı hedefin sahibi uygular.
-const PFX = 'sonsuzufuk-v4-', SLOTS = 12, VER = 5, ABC = 'ABCDEFGHJKMNPRSTUVYZ23456789', num = (v, d = 0) => Number.isFinite(v) ? v : d;
+const PFX = 'sonsuzufuk-v4-', SLOTS = 12, VER = 6, ABC = 'ABCDEFGHJKMNPRSTUVYZ23456789', num = (v, d = 0) => Number.isFinite(v) ? v : d;
 const L3 = a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite) ? a : null;
 export const CAP = 8, KINDS = { ffa: 'Herkes tek', team: 'Takımlı', coop: 'Birlikte savunma' };
 export const clean = s => String(s ?? '').replace(/[^\p{L}\p{N} _.\-]/gu, '').trim().slice(0, 14) || 'Pilot';
