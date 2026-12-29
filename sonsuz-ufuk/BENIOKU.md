@@ -14,9 +14,9 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 - `js/ui.js`: ayarlar, tus atama, garaj. `js/planes.js` icinde MODS: garaj secenekleri.
 - `js/camp.js`: egitim dersleri. Sarjor boyu ve doldurma suresi: `planes.js` icinde `tuned` (ammo, rl).
 
-## Kesif, yapilar ve insanlar
+## Kesif ve yapilar
 - `js/world.js` icinde `poi`: 6,5 km'lik her hucrede en cok bir yer. `shape` araziyi yapiya gore duzler. `js/kesif.js`: yerlerin cizimi, defter, yanardag, balonlar.
-- `assets/yerler1.glb`, `yerler2.glb` + `yerler.json` (carpisma kutulari ve insan konumlari), `assets/doga.glb` (agac, cali, cim, kaya), `assets/insanlar.glb` + `js/insan.js` (yuruyen insanlar). Modeller meshopt ile sikistirildi (vendor/meshopt_decoder.module.js).
+- `assets/yerler1.glb`, `yerler2.glb` + `yerler.json` (carpisma kutulari), `assets/doga.glb` (agac, cali, cim, kaya). Modeller meshopt ile sikistirildi (vendor/meshopt_decoder.module.js).
 - F-86 Sabre: `planes.js` icinde `SPEC.f86`. Pervanelilerin azami hizi `xd` degeriyle kisilir.
 
 ## Rota ve fotograf
@@ -26,3 +26,9 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 ## Arazi grafikleri (Blender)
 - `assets/zemin_a0-3.webp` (renk) ve `zemin_n0-3.webp` (R yukseklik, G/B kabartma): Blender'da modellenip ustten cekilmis 16 katman. Sira: cimen, orman, kaya, kum / kar, toprak, ucurum, funda / ekin, surulmus, bostan, bazalt / orman alti, moloz, dag yuzu, otlak. `js/gfx.js` icindeki `terrainMaterial` bunlari yerlestirir.
 - `assets/doga.glb`: agaclar (`O` = orta, `U` = uzak surum), calilar, cicekler, kayalar ve `Falez1-3` ucurum kutleleri.
+
+## Gemiler ve murettebat
+- `assets/gemiler.glb` (uc gemi ve uc top, Blender) + `assets/gemi.json` (toplarin ve murettebatin yerleri).
+- `js/toplar.js`: toplarin nisani, geri tepmesi ve atisi. Hasar: `main.js` icinde `atesle`, `flak` ve `bullets`.
+- `assets/insan/<Tip>.glb/.bin/.json` + `js/insan.js`: iskeletli murettebat (telsizci, topcu, kaptan...). Oyunda insan yalniz gemilerdedir.
+- Beden temeli: MakeHuman (CC0). Giysi, donanim ve hareketler Blender'da yapildi.
