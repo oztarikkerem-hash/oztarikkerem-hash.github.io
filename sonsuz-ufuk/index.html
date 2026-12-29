@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Sonsuz Ufuk</title>
-<meta name="claude:search" content="Sonsuz Ufuk: tarayıcıda oynanan, Türkçe, İkinci Dünya Savaşı temalı 3B uçak savaşı oyunu. P-51 Mustang, A6M Zero, F4U Corsair ya da F-86 Sabre jeti ile sonsuz bir dünyada uçulur, düşman uçaklarıyla dalga dalga savaşılır. Volkanik adalar, atoller, fiyortlar, ovalar, kanyonlar, Alpler, dalgalı deniz ve hacimsel bulutlar var. Havalimanından ya da uçak gemisinden kalkılıp inilir, odalarda ve hızlı eşleşmeyle çok oyunculu oynanır. Garajda uçaklar değiştirilir, eğitim kampında uçuş öğrenilir. Serbest uçuşta kale, antik kent, viyadük, yanardağ gibi yerler keşfedilir.">
+<meta name="claude:search" content="Sonsuz Ufuk: tarayıcıda oynanan, Türkçe, İkinci Dünya Savaşı temalı 3B uçak savaşı oyunu. P-51 Mustang, A6M Zero, F4U Corsair , F-86 Sabre ya da F-4 Phantom jeti ile sonsuz bir dünyada uçulur, düşman uçaklarıyla dalga dalga savaşılır. Volkanik adalar, atoller, fiyortlar, ovalar, kanyonlar, Alpler, dalgalı deniz ve hacimsel bulutlar var. Havalimanından ya da uçak gemisinden kalkılıp inilir, odalarda ve hızlı eşleşmeyle çok oyunculu oynanır. Garajda uçaklar değiştirilir, eğitim kampında uçuş öğrenilir. Serbest uçuşta kale, antik kent, viyadük, yanardağ gibi yerler keşfedilir.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,7 @@ input[type=text]{font:600 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;co
 <canvas id="gl"></canvas><canvas id="hud"></canvas>
 <div class="s" id="sy"><h1>Sonsuz Ufuk</h1><p id="ld">Dünya yükleniyor</p><div id="bar"><div id="lb"></div></div></div>
 <div class="s" id="sm"><div><h1>Sonsuz Ufuk</h1><p>Bitmeyen bir dünyada hava savaşı ve keşif.</p></div>
-<div><div class="row"><button data-p="p51" aria-pressed="false">P-51 Mustang</button><button data-p="zero" aria-pressed="false">A6M Zero</button><button data-p="f4u" aria-pressed="false">F4U Corsair</button><button data-p="f86" aria-pressed="false">F-86 Sabre</button></div><div><p id="pn"></p><p id="pd"></p></div>
+<div><div class="row"><button data-p="p51" aria-pressed="false">P-51 Mustang</button><button data-p="zero" aria-pressed="false">A6M Zero</button><button data-p="f4u" aria-pressed="false">F4U Corsair</button><button data-p="f86" aria-pressed="false">F-86 Sabre</button><button data-p="f4e" aria-pressed="false">F-4 Phantom</button></div><div><p id="pn"></p><p id="pd"></p></div>
 <div class="row"><button class="go" id="go">Savaşa başla</button><button id="fr" style="min-height:62px">Serbest uçuş</button><button id="mpb" class="mp">Çok oyunculu</button></div>
 <div class="row"><button data-f="hava">Havada başla</button><button data-f="us">Havalimanı</button><button data-f="gemi">Uçak gemisi</button></div>
 <div class="row"><button data-t="ogle">Öğle</button><button data-t="ikindi">İkindi</button><button data-t="gunbatimi">Gün batımı</button></div>
