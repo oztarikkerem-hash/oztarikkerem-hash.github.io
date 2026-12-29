@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Gfx, U, Terrain, Ocean, terrainMaterial, loadStrip, loadMap, gltf, patch, PERIOD } from './gfx.js';
+import { Gfx, U, Terrain, Ocean, terrainMaterial, loadLayers, loadMap, gltf, patch, PERIOD } from './gfx.js';
 import { SPEC, load, make, pose, sitY, tuned, fix, wreckMat } from './planes.js';
 import * as phys from './phys.js';
 import { Camp } from './camp.js';
@@ -194,7 +194,7 @@ async function lesson(id) { G.at = G.dn = null; const l = G.camp.lesson(id), f =
 function toMenu() { G.at = G.dn = null; G.net.leave(); G.menu = false; clear(); P = G.P = null; G.mode = 'menu'; first = true; show.m.visible = true; g.near.add(show.m); mode('menu'); snd.quiet(); }
 async function boot() {
   await phys.init(org); const T = 92e6; const small = !!G.touch; let by = {}; const pr = k => n => { by[k] = n; const s = Object.values(by).reduce((a, b) => a + b, 0); $('lb').style.width = Math.min(96, s / T * 100) + '%'; $('ld').textContent = 'Dünya yükleniyor: ' + (s / 1e6).toFixed(1).replace('.', ',') + ' MB'; };
-  const maps = await Promise.all(W.NAMES.map((n, i) => loadMap(n, small).then(m => { pr('m' + i)(4e6); return m; }))); W.maps = maps; const [al, nh] = await Promise.all([loadStrip('assets/ground_albedo.jpg'), loadStrip('assets/ground_nh.jpg')]); pr('g')(4e6); al.colorSpace = THREE.NoColorSpace;
+  const maps = await Promise.all(W.NAMES.map((n, i) => loadMap(n, small).then(m => { pr('m' + i)(4e6); return m; }))); W.maps = maps; const [al, nh] = await Promise.all(['a', 'n'].map(k => loadLayers([0, 1, 2, 3].map(i => `assets/zemin_${k}${i}.webp`), small))); pr('g')(4e6);
   const pg = await gltf('assets/props.glb'), props = ['Agac_Yaprakli', 'Agac_Cam', 'Agac_Palmiye', 'Ev'].map(n => { const o = pg.scene.getObjectByName(n), parts = []; o.updateMatrixWorld(true); o.traverse(m => { if (m.isMesh) parts.push(m); }); return { o, parts, material: parts.map(p => { p.material.roughness = Math.max(.55, p.material.roughness); p.material.side = THREE.DoubleSide; p.material.envMapIntensity = 1.15; return p.material; }) }; });
   setTime(G.time); sea = G.sea = new Ocean(g); ter = G.ter = new Terrain(g, terrainMaterial(al, nh), maps, props); ter.sea = sea; org.set(4000, 0, 5000); await places.load(f => pr(f)); await Promise.all([pickPlane(G.plane).then(() => pr('a')(0)), ...TYP.map(k => (loaded[k] = load(k, false, pr('l' + k)))), load(G.plane, true, pr('p'))]);
   document.querySelectorAll('[data-p]').forEach(b => { b.onclick = async () => { await pickPlane(b.dataset.p); }; }); const pf = () => document.querySelectorAll('[data-f]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.f === G.from); }); document.querySelectorAll('[data-f]').forEach(b => { b.onclick = () => { G.from = b.dataset.f; save(); pf(); }; }); pf(); document.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => retime(b.dataset.t); }); document.querySelectorAll('[data-q]').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.q === G.q); b.onclick = () => { SET.q = +b.dataset.q; try { localStorage.setItem('su2', JSON.stringify(SET)); } catch { } applySet('q'); }; }); 

@@ -22,3 +22,7 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 ## Rota ve fotograf
 - `js/rota.js`: serbest ucusta iki havalimani (kalkis ve varis) ve bitis kosulu. `js/foto.js`: fotograf makinesi (O), yildizlar, albumun kaydi (localStorage `su5`).
 - Agirlik hissi: `main.js` icinde `hv` suzgeci ve kamera; ayarlardaki `agir` yalniz kamerayi etkiler.
+
+## Arazi grafikleri (Blender)
+- `assets/zemin_a0-3.webp` (renk) ve `zemin_n0-3.webp` (R yukseklik, G/B kabartma): Blender'da modellenip ustten cekilmis 16 katman. Sira: cimen, orman, kaya, kum / kar, toprak, ucurum, funda / ekin, surulmus, bostan, bazalt / orman alti, moloz, dag yuzu, otlak. `js/gfx.js` icindeki `terrainMaterial` bunlari yerlestirir.
+- `assets/doga.glb`: agaclar (`O` = orta, `U` = uzak surum), calilar, cicekler, kayalar ve `Falez1-3` ucurum kutleleri.
