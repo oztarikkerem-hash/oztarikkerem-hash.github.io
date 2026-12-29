@@ -38,3 +38,13 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 - `js/toplar.js`: toplarin nisani, geri tepmesi ve atisi. Hasar: `main.js` icinde `atesle`, `flak` ve `bullets`.
 - `assets/insan/<Tip>.glb/.bin/.json` + `js/insan.js`: iskeletli murettebat (telsizci, topcu, kaptan...). Oyunda insan yalniz gemilerdedir.
 - Beden temeli: MakeHuman (CC0). Giysi, donanim ve hareketler Blender'da yapildi.
+
+## Akicilik
+- `js/lod.js`: uc ayrinti kademesi. Orta kademe `js/lodWorker.js` icinde arka planda uretilir (vendor/meshopt_simplifier.js, MIT); uzak kademe `assets/uzak.glb`. Ayni malzemeli parcalar `birles` ile tek cizime iner, park etmis ucaklar tek cizimdir.
+- On isitma: `main.js` icinde `isit1` ve `isit2`. Butun gorunumler menudeyken hazirlanir, oyunda takilma olmaz.
+- `main.js` icinde `quality`: ekran kartinin olculen suresine gore cozunurluk. `gfx.js`: golge haritasi ve bulut donusumlu karelerde islenir (Ultra'da her kare).
+
+## Fizik
+- `js/phys.js`: 120 Hz. Gecikmeli akim kopmasi, pervane jiroskopu ve P etkisi, ses hizina yakin etkiler, `ruzgar` (turbulans, yamac ruzgari, yukselen hava, ondeki ucagin girdabi), surtunme cemberli tekerlek, 9 noktali su temasi ve kayma.
+- `main.js` icinde `bullets`: hava direnci ve sekme. Patlama sesi mesafeye gore gec gelir.
+
