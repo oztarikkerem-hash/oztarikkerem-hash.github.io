@@ -14,9 +14,9 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 - `js/ui.js`: ayarlar, tus atama, garaj. `js/planes.js` icinde MODS: garaj secenekleri.
 - `js/camp.js`: egitim dersleri. Sarjor boyu ve doldurma suresi: `planes.js` icinde `tuned` (ammo, rl).
 
-## Kesif, yapilar ve insanlar
+## Kesif ve yapilar
 - `js/world.js` icinde `poi`: 6,5 km'lik her hucrede en cok bir yer. `shape` araziyi yapiya gore duzler. `js/kesif.js`: yerlerin cizimi, defter, yanardag, balonlar.
-- `assets/yerler1.glb`, `yerler2.glb` + `yerler.json` (carpisma kutulari ve insan konumlari), `assets/doga.glb` (agac, cali, cim, kaya), `assets/insanlar.glb` + `js/insan.js` (yuruyen insanlar). Modeller meshopt ile sikistirildi (vendor/meshopt_decoder.module.js).
+- `assets/yerler1.glb`, `yerler2.glb` + `yerler.json` (carpisma kutulari), `assets/doga.glb` (agac, cali, cim, kaya). Modeller meshopt ile sikistirildi (vendor/meshopt_decoder.module.js).
 - F-86 Sabre: `planes.js` icinde `SPEC.f86`. Pervanelilerin azami hizi `xd` degeriyle kisilir.
 - F-4E Phantom: `planes.js` icinde `SPEC.f4e`. Iki motor `nx`, govde carpisma sekli `jc`, parcalanma noktalari `jl`, kamera uzakligi `cam`.
 
@@ -32,3 +32,9 @@ Calistirmak icin klasorde `python3 -m http.server 8000` yazip http://localhost:8
 - Gaz 0-1.1: 1'in ustu ek itki (`SPEC.ab` carpani, yoksa 1.1). F-4'te art yakici.
 - `Plane.tear(yan)`: kanat ucu `phys.CUT` oraninda kopar; `planes.js` icinde `tearWing` modeli keser, `mendWing` onarir. Tek kanatla otomatik denge kapali, oyuncu A/D ile tutar.
 - `Plane.steer`: ogretmen pilot. `lags()` ucagin gecikmesi; kazanclar bu gecikmeye gore ayarlanir, yoksa ucak sendeler.
+
+## Gemiler ve murettebat
+- `assets/gemiler.glb` (uc gemi ve uc top, Blender) + `assets/gemi.json` (toplarin ve murettebatin yerleri).
+- `js/toplar.js`: toplarin nisani, geri tepmesi ve atisi. Hasar: `main.js` icinde `atesle`, `flak` ve `bullets`.
+- `assets/insan/<Tip>.glb/.bin/.json` + `js/insan.js`: iskeletli murettebat (telsizci, topcu, kaptan...). Oyunda insan yalniz gemilerdedir.
+- Beden temeli: MakeHuman (CC0). Giysi, donanim ve hareketler Blender'da yapildi.
